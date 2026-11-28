@@ -50,8 +50,9 @@ window.__ModuleLoader__.load({
 
     /**
      * Trigger styling: the same outlined chip as the New-session control beside
-     * it, so the row reads as three buttons rather than a button, a gap and an
-     * icon.
+     * it, plus a shared outline weight for the whole row. The neighbouring
+     * controls belong to other plugins, so they are reached by shape — the row
+     * that holds this trigger — rather than by their hashed class names.
      */
     const TRIGGER_CSS = `
 .dsh-sli-trigger {
@@ -63,18 +64,22 @@ window.__ModuleLoader__.load({
   height: 32px;
   margin-left: 6px;
   padding: 0;
-  border: 1px solid rgba(128,128,128,.38);
+  border: 1px solid rgba(128,128,128,.62);
   border-radius: 10px;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  opacity: .9;
+  opacity: .95;
   transition: background-color .15s ease, border-color .15s ease, opacity .15s ease;
 }
-.dsh-sli-trigger:hover { background: rgba(128,128,128,.14); border-color: rgba(128,128,128,.58); opacity: 1; }
+.dsh-sli-trigger:hover { background: rgba(128,128,128,.14); border-color: rgba(128,128,128,.82); opacity: 1; }
 .dsh-sli-trigger:active { background: rgba(128,128,128,.24); }
 .dsh-sli-trigger:focus-visible { outline: 2px solid #3A82F7; outline-offset: 2px; }
 .dsh-sli-trigger.is-narrow { width: 34px; height: 34px; border-radius: 10px; }
+
+/* One outline weight for every control in the New-session row. */
+:has(> .dsh-sli-trigger) button { border: 1px solid rgba(128,128,128,.62) !important; }
+:has(> .dsh-sli-trigger) button:hover { border-color: rgba(128,128,128,.82) !important; }
 `
 
     /**
