@@ -60,12 +60,17 @@ window.__ModuleLoader__.load({
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
+  /* Follow the row's height instead of guessing a pixel size, so the chip stays
+     the same height as the New-session and mode buttons whatever their type scale. */
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 34px;
+  min-height: 34px;
+  height: auto;
   margin-left: 6px;
   padding: 0;
   border: 1px solid rgba(128,128,128,.62);
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -75,7 +80,7 @@ window.__ModuleLoader__.load({
 .dsh-sli-trigger:hover { background: rgba(128,128,128,.14); border-color: rgba(128,128,128,.82); opacity: 1; }
 .dsh-sli-trigger:active { background: rgba(128,128,128,.24); }
 .dsh-sli-trigger:focus-visible { outline: 2px solid #3A82F7; outline-offset: 2px; }
-.dsh-sli-trigger.is-narrow { width: 34px; height: 34px; border-radius: 10px; }
+.dsh-sli-trigger.is-narrow { align-self: center; width: 36px; height: 36px; border-radius: 12px; }
 
 /* One outline weight for every control in the New-session row. */
 :has(> .dsh-sli-trigger) button { border: 1px solid rgba(128,128,128,.62) !important; }
@@ -244,7 +249,7 @@ window.__ModuleLoader__.load({
           title: t('action.label'),
           'aria-label': t('action.label'),
           onClick: () => setOpen(true),
-        }, h(LinkIcon, { size: wide ? 16 : 18 })),
+        }, h(LinkIcon, { size: wide ? 18 : 20 })),
         open ? h(ImportDialog, { ...props, onClose: () => setOpen(false) }) : null)
     }
 
