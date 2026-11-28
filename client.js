@@ -49,8 +49,9 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Trigger styling: a quiet icon button sized like the neighbouring row
-     * controls, so it sits in the New-session row instead of reading as text.
+     * Trigger styling: the same outlined chip as the New-session control beside
+     * it, so the row reads as three buttons rather than a button, a gap and an
+     * icon.
      */
     const TRIGGER_CSS = `
 .dsh-sli-trigger {
@@ -58,22 +59,22 @@ window.__ModuleLoader__.load({
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  margin-left: 4px;
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
   padding: 0;
-  border: 0;
-  border-radius: 8px;
+  border: 1px solid rgba(128,128,128,.38);
+  border-radius: 10px;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  opacity: .72;
-  transition: background-color .15s ease, opacity .15s ease;
+  opacity: .9;
+  transition: background-color .15s ease, border-color .15s ease, opacity .15s ease;
 }
-.dsh-sli-trigger:hover { background: rgba(128,128,128,.16); opacity: 1; }
-.dsh-sli-trigger:active { background: rgba(128,128,128,.26); }
+.dsh-sli-trigger:hover { background: rgba(128,128,128,.14); border-color: rgba(128,128,128,.58); opacity: 1; }
+.dsh-sli-trigger:active { background: rgba(128,128,128,.24); }
 .dsh-sli-trigger:focus-visible { outline: 2px solid #3A82F7; outline-offset: 2px; }
-.dsh-sli-trigger.is-narrow { width: 34px; height: 34px; }
+.dsh-sli-trigger.is-narrow { width: 34px; height: 34px; border-radius: 10px; }
 `
 
     /**
